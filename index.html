@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kazoid Games</title>
+<meta name="description" content="Party games for total freaks. Play Make It to 100 and Fake the Scene free with your friends.">
+<meta property="og:title" content="Kazoid Games">
+<meta property="og:description" content="Party games for total freaks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazoid.games/">
+<meta property="og:image" content="https://kazoid.games/share.png?v=8">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body data-b="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="scrawl0" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".056" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="scrawl1" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".056" numOctaves="3" seed="12"/><feDisplacementMap in="SourceGraphic" scale="4.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="scrawl2" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".056" numOctaves="3" seed="31"/><feDisplacementMap in="SourceGraphic" scale="4.1" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="fuzz" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs><g id="inkwell" visibility="hidden"></g></svg>
+
+<section id="top">
+ <nav aria-label="Main"><a href="#games">Games</a><a href="#draw">Draw a freak</a></nav>
+ <div class="hero">
+  <div class="words">
+   <h1><span class="sr">Kazoid Games</span></h1>
+   <div id="cast" role="group" aria-label="The letters of Kazoid. Each one plays a kazoo note."></div>
+   <div id="word"></div>
+   <p class="tag">Party games for total freaks.</p>
+   <div class="cta"><a class="btn" data-c="lime" data-pen="Pick a game" href="#games">Pick a game</a><a class="btn" data-c="pink" data-pen="Got a code?" href="https://kazoid100.safebrook70.chatgpt.site/">Got a code?</a></div>
+   <button class="link" id="sing">Make them play the kazoo</button>
+  </div>
+  <div class="him">
+   <div id="halo"></div>
+   <p id="says" class="skinned" data-c="white" role="status">You made it. Cool.</p>
+   <div id="crew" class="boil" role="group" aria-label="The freaks. Poke one."></div>
+  </div>
+ </div>
+</section>
+
+<section id="games">
+ <div class="wall" data-wall="bricks"></div>
+ <h2 data-tag="The games">The games</h2>
+ <article class="game">
+  <div class="art" id="hundred"></div>
+  <div class="poster skinned" data-c="paper"><i class="tape"></i>
+   <h3>Make It to 100</h3>
+   <p>Everyone's on one team, so everyone knows whose fault it was. Play dumb arcade rounds on your phones and get to 100 points before you burn through three lives. Every few rounds you vote on whether to gamble one.</p>
+   <ul><li>2 to 8 phones</li><li>A TV or computer</li></ul>
+   <a class="btn" data-c="lime" data-pen="Play it" href="https://kazoid100.safebrook70.chatgpt.site/" aria-label="Play Make It to 100">Play it</a></div>
+ </article>
+ <article class="game flip">
+  <div class="art" id="stage"></div>
+  <div class="poster skinned" data-c="paper"><i class="tape"></i>
+   <h3>Fake the Scene</h3>
+   <p>Everyone gets the same secret scene and acts out the same line. One of you never saw the scene and is bluffing the whole time. Watch the terrible acting, then accuse a friend.</p>
+   <ul><li>3 to 10 people</li><li>One phone</li></ul>
+   <a class="btn" data-c="lime" data-pen="Play it" href="fake-the-scene/index.html" aria-label="Play Fake the Scene">Play it</a></div>
+ </article>
+ <div class="next"><h3>Ideas for the next one</h3>
+  <ul><li><s>Charades, but it's your taxes</s></li><li><s>Truth or truth</s></li><li><s>Musical chairs with one chair and a lawyer</s></li><li>Ask the freaks</li></ul></div>
+</section>
+
+<section id="draw">
+ <div class="draw">
+  <div><h2 data-tag="Draw a freak">Draw a freak</h2><p>Your boss. Your ex. That one roommate. We all know what they are. The neck guy will review it honestly, then your freak grows legs and lives at the bottom of this page.</p>
+   <div class="critic"><div id="critic"></div><p id="said" class="skinned" data-c="white" role="status">Go on. Impress me.</p></div></div>
+  <div><div class="pad"><i class="tape"></i><canvas id="pad" width="800" height="600" aria-label="Drawing paper"></canvas><span id="hint">draw here</span></div><div id="pens" role="group" aria-label="Pens"></div>
+   <div class="tools"><button class="btn" id="go" data-c="lime" data-pen="Let it out">Let it out</button><button class="link" id="undo">Undo</button><button class="link" id="wipe">Start over</button></div></div>
+ </div>
+</section>
+
+<footer>
+ <div id="yard"></div>
+ <div class="foot"><nav aria-label="Footer"><a href="https://kazoid100.safebrook70.chatgpt.site/">Make It to 100</a><a href="fake-the-scene/index.html">Fake the Scene</a><a href="#top">Back to the top</a></nav>
+ <p>© 2026 Kazoid Games</p></div>
+</footer>
+<script src="art.js?v=8"></script>
+<script src="cast.js?v=8"></script>
+<script src="site.js?v=8"></script>
+</body>
+</html>

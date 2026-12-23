@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake the Scene</title>
+<meta name="description" content="A pass-the-phone party game. Everyone acts out the same secret scene, except one faker who never saw it.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#b3142b;--deep:#6d0719;--cream:#fff1d6;--ink:#2a0710;--pink:#ff9db0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:500 17px/1.45 Karla,system-ui,sans-serif;overflow-x:clip}
+#stage{min-height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#8d0c20 0 26px,#b3142b 40px 58px,#8d0c20 78px)}
+#top{height:54px;flex:none;background:var(--deep);position:relative}
+#top svg{position:absolute;left:0;top:100%;width:100%;height:44px;display:block}
+#top a{position:absolute;z-index:1;left:12px;top:5px;padding:10px 8px;color:var(--cream);font-weight:700}
+main{flex:1;width:100%;max-width:520px;margin:auto;padding:64px 20px 28px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,12vw,60px);text-align:center}
+h2{font-size:clamp(28px,8vw,38px)}
+p{margin:0}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:24px;display:grid;gap:14px;box-shadow:0 10px 0 #4d0411}
+.line{font:400 clamp(26px,7.5vw,36px)/1.1 "Bowlby One",Impact,sans-serif;overflow-wrap:anywhere}
+.scene{background:#ffd0d8;border-radius:14px;padding:14px 16px;font-weight:700}
+.bad{background:var(--ink);color:var(--cream)}
+button,input,select{font:700 17px Karla,system-ui,sans-serif;min-height:48px;border-radius:14px;border:0;padding:10px 16px}
+button{cursor:pointer;background:var(--cream);color:var(--ink)}
+.go{background:var(--ink);color:var(--cream);min-height:58px;font-size:19px;width:100%}
+.card .alt,.alt{background:#ffd0d8;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}.card :focus-visible{outline-color:var(--red)}
+input{background:#fff;color:var(--ink);width:100%;border:2px solid #e3b9a5}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.names{display:grid;gap:8px}
+.names button{width:48px;padding:0;background:#ffd0d8}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opts{display:grid;gap:10px}.opts button{text-align:left}
+.score{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.score li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-weight:700;border-bottom:2px solid #f0d6b5;padding-bottom:6px}
+.small{font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{background:#ffd0d8;padding:8px 4px}.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.mask{display:block;width:min(190px,50vw);margin:0 auto}
+</style></head><body>
+<div id="stage"><div id="top"><a href="../index.html">Kazoid Games</a><svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#6d0719" d="M0 0h600v6q-50 60-100 0q-50 60-100 0q-50 60-100 0q-50 60-100 0q-50 60-100 0q-50 60-100 0z"/></svg></div><main id="app" aria-live="polite"></main></div>
+<script>
+{
+const D={
+Friends:[
+["You brought him here?",["To a friend who brought your ex to your birthday","To a friend who smuggled a celebrity into your kitchen","To a vet holding your very guilty dog","To a detective, about a man you swore was dead"]],
+["I can explain.",["You were caught eating someone's wedding cake","Your boss just saw your screen","A child found the presents before Christmas","You were found in the wrong house, in the shower"]],
+["Oh. You're serious.",["Your friend just proposed starting a band","Someone proposed to you at a petting zoo","Your landlord wants to move in","The pilot asked you to fly the plane"]],
+["Nobody touch anything.",["You walked into a crime scene","Your perfect dinner table is ready for photos","You just found a spider the size of a plate","The house of cards is one card from a record"]],
+["That's not mine.",["Airport security pulled something odd from your bag","A baby at the park just called you Dad","The waiter brought a much better meal than yours","Your partner found a love letter in your coat"]],
+["We need to leave. Now.",["You just broke a vase in a museum","You spotted your teacher at the same party","The restaurant bill arrived and nobody has a wallet","The volcano started making a noise"]],
+["You look different.",["Your friend got a terrible haircut","You suspect your friend is a clone","Your crush from school just walked in","Your cat was swapped with another cat"]],
+["How long have you been standing there?",["You were singing into a hairbrush","You were gossiping about this exact person","A ghost is at the end of your bed","A shy waiter has been waiting for your order"]]],
+Work:[
+["Great question.",["You have no idea what the answer is","A five-year-old asked where babies come from","The judge just asked where you were that night","Someone asked the thing you begged them not to ask"]],
+["Let's take this offline.",["Two coworkers are about to fight","Someone is about to reveal the surprise party","You are a robot being unplugged","Your mom joined the video call"]],
+["I'll have it by Friday.",["You haven't started and it's Thursday night","You are promising a mob boss his money","You are building an ark","You finished it a week ago and feel smug"]],
+["Can everyone see my screen?",["You are praying that they can't","You are about to show your vacation photos","You are a hacker taking over the news","It's the ninth time you've asked"]],
+["Who approved this?",["The office was painted neon green","Someone hired a llama","You are secretly the one who approved it","The rocket is shaped like a banana"]],
+["Congratulations.",["Your rival got your promotion","Your best friend had a baby","Someone finally learned to use the printer","You lost a bet and have to say it"]],
+["We're like a family here.",["You are recruiting for a cult","You are begging someone not to quit","You run a real family bakery and you're proud","You are the villain, talking to your henchmen"]],
+["It's fine.",["The office is on fire","Someone ate your clearly labeled lunch","A surgeon says it, halfway through","You just won and are trying to act cool"]]],
+Drama:[
+["I've waited years for this.",["You are about to face your nemesis","The theme park finally opened the ride","Your package arrived after a very long delay","You are about to eat a sandwich after a diet"]],
+["Don't look behind you.",["There's a surprise party behind them","A bear is behind them","Their ex is behind them","Their terrible portrait was just unveiled"]],
+["It was you all along.",["You solved the murder","You realized you love your best friend","You found who keeps stealing your yogurt","You recognized your childhood hero in a mask"]],
+["Tell my family I love them.",["You are about to try very hot sauce","You are leaving for Mars","You are going into a sale on Black Friday","You are entering your in-laws' house"]],
+["You shouldn't have come.",["You are a vampire who likes the visitor","Your house is a mess and guests arrived early","You are a spy protecting a friend","They came to your awful one-person show"]],
+["This changes everything.",["You just discovered cheese on apple pie","You found a hidden door in your house","The test says you're a princess","The coach just drew a very confusing plan"]],
+["Any last words?",["You are a dentist about to start","You are a pirate at the plank","You are hanging up on a scam caller","You are a teacher ending the last class of the year"]],
+["Is it over?",["You hid your eyes in a horror movie","Your relationship is ending","A recorder concert has gone on for three hours","You slept through the whole match"]]]};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={at:'home',names:['Sam','Priya','Leo','Mia'],pack:'Friends',score:{},used:[],i:0,open:false};
+try{const n=JSON.parse(localStorage.getItem('fakescene-names'));if(Array.isArray(n)&&n.length>2)S.names=n.slice(0,10).map(String)}catch(e){}
+const mask=`<svg class="mask" viewBox="0 0 200 170" aria-hidden="true"><path fill="#fff1d6" d="M20 20q80-26 160 0q8 130-80 140q-88-10-80-140z"/><path fill="#ffd0a8" d="M100 8q42 0 80 12q8 130-80 140z"/><path fill="#2a0710" d="M44 62q22-22 42 2q-22 12-42-2zM114 64q20-24 42-2q-20 14-42 2z"/><path fill="none" stroke="#2a0710" stroke-width="7" stroke-linecap="round" d="M42 44q18-14 38-4M120 34q22-8 38 8"/><path fill="#b3142b" d="M58 100q42 14 86-6q-6 44-44 46q-34-2-42-40z"/><path fill="#fff" d="M66 103q36 9 70-4l-3 11q-32 10-64 3z"/></svg>`;
+const V={
+home:()=>`${mask}<h1>Fake the Scene</h1><p style="text-align:center;font-weight:700">A Kazoid Games party game</p><p style="text-align:center">You all perform the same line for the same secret scene. One of you never saw the scene. Find the faker.</p>
+<div class="card"><div class="names">${S.names.map((n,i)=>`<div class="row"><input id="name-${i}" data-n="${i}" value="${esc(n)}" maxlength="16" aria-label="Player ${i+1} name"><button data-a="del" data-v="${i}" aria-label="Remove player ${i+1}" ${S.names.length<4?'disabled':''}>✕</button></div>`).join('')}</div>
+<button class="alt" data-a="add" ${S.names.length>9?'disabled':''}>Add a player</button>
+<div class="seg" role="group" aria-label="Pack">${Object.keys(D).map(k=>`<button data-a="pack" data-v="${k}" aria-pressed="${k===S.pack}">${k}</button>`).join('')}</div>
+<button class="go" data-a="start">Start</button></div>`,
+deal:()=>{const n=esc(S.names[S.i]);if(!S.open)return `<h2>Pass the phone to ${n}</h2><p>Everyone else, look away.</p><button data-a="peek" class="go">I'm ${n}. Show me</button>`;
+const bad=S.i===S.bad;return `<div class="card ${bad?'bad':''}"><p>${bad?'You are the faker. You don\'t get the scene.':'Your line'}</p><p class="line">“${esc(S.line)}”</p>${bad?'<p>Say this line and copy the feeling of the others. Don\'t get caught.</p>':`<p class="scene">The scene: ${esc(S.scene)}</p><p>Act it well enough to prove you know, but don't give the scene away.</p>`}</div><button class="go" data-a="hide">Got it, hide this</button>`},
+act:()=>`<h2>Showtime</h2><p>Take turns saying the line out loud, starting with ${esc(S.names[S.first])}. Only the line. No extra words.</p><div class="card"><p class="line">“${esc(S.line)}”</p><p>Go round once, or twice if nobody has a clue. Then talk it over.</p></div><button class="go" data-a="vote">We're ready to vote</button>`,
+vote:()=>`<h2>Who was faking?</h2><p>Count to three and point. Tap whoever got the most votes.</p><div class="pick">${S.names.map((n,i)=>`<button data-a="pick" data-v="${i}">${esc(n)}</button>`).join('')}</div><button class="alt" data-a="pick" data-v="-1">It's a tie</button>`,
+steal:()=>`<h2>You caught ${esc(S.names[S.bad])}!</h2><p>One last chance to steal the round. ${esc(S.names[S.bad])}, what was the scene?</p><div class="opts">${S.opts.map((o,i)=>`<button data-a="guess" data-v="${i}">${esc(o)}</button>`).join('')}</div>`,
+end:()=>`<h2>${esc(S.msg)}</h2><div class="card"><p class="line">“${esc(S.line)}”</p><p class="scene">The scene: ${esc(S.scene)}</p><p>The faker was <b>${esc(S.names[S.bad])}</b>.</p><ul class="score">${S.names.map((n,i)=>[n,S.score[i]||0]).sort((a,b)=>b[1]-a[1]).map(([n,s])=>`<li><span>${esc(n)}</span><span>${s}</span></li>`).join('')}</ul></div><button class="go" data-a="next">Next round</button><button class="alt" data-a="home">Change players or pack</button>`};
+const draw=()=>{app.innerHTML=V[S.at]();scrollTo(0,0)};
+const round=()=>{let c=D[S.pack].flatMap((l,a)=>l[1].map((_,b)=>[a,b])).filter(([a,b])=>!S.used.includes(S.pack+a+b));
+if(!c.length){S.used=S.used.filter(u=>!u.startsWith(S.pack));return round()}
+const last=S.line;const f=c.filter(([a])=>D[S.pack][a][0]!==last);if(f.length)c=f;
+const [a,b]=c[Math.random()*c.length|0],l=D[S.pack][a];
+Object.assign(S,{line:l[0],scene:l[1][b],opts:shuf(l[1]),bad:Math.random()*S.names.length|0,first:Math.random()*S.names.length|0,i:0,open:false,at:'deal'});S.used.push(S.pack+a+b)};
+const win=(who,p,m)=>{S.names.forEach((_,i)=>{if((who==='bad')===(i===S.bad))S.score[i]=(S.score[i]||0)+p});S.msg=m;S.at='end'};
+const A={
+add(){S.names.push('Player '+(S.names.length+1));S.score={}},
+del(v){S.names.splice(v,1);S.score={}},
+pack(v){S.pack=v},
+start(){S.names=S.names.map((n,i)=>n.trim()||'Player '+(i+1));try{localStorage.setItem('fakescene-names',JSON.stringify(S.names))}catch(e){}round()},
+peek(){S.open=true},
+hide(){S.open=false;if(++S.i>=S.names.length)S.at='act'},
+vote(){S.at='vote'},
+pick(v){+v===S.bad?S.at='steal':win('bad',2,S.names[S.bad]+' got away with it')},
+guess(v){S.opts[v]===S.scene?win('bad',1,S.names[S.bad]+' stole the round'):win('all',1,'The cast wins')},
+next(){round()},home(){S.at='home'}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;A[b.dataset.a](b.dataset.v);draw()});
+app.addEventListener('input',e=>{if(e.target.dataset.n)S.names[e.target.dataset.n]=e.target.value});
+draw();
+}
+</script></body></html>

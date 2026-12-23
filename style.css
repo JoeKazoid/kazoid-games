@@ -1,0 +1,130 @@
+:root{--ink:#1d1719;--paper:#feeddf;--pink:#ff7d9e;--lime:#dcff1f;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 18px/1.6 "Special Elite","Courier New",monospace;background:var(--grain),var(--paper);overflow-x:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+svg{display:block;overflow:visible}
+:focus-visible{outline:3px solid #2456ff;outline-offset:5px}
+section,footer{position:relative}
+.drips{position:absolute;top:-2px;left:0;z-index:2;pointer-events:none;filter:url(#scrawl0)}
+.skin{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:url(#scrawl0)}
+.btn,.skinned{position:relative;isolation:isolate}
+.pen,.tagged,.art svg,.wall svg{filter:url(#scrawl0)}
+.boil svg{filter:url(#scrawl0)}
+[data-b="1"] .boil.live svg{filter:url(#scrawl1)}
+[data-b="2"] .boil.live svg{filter:url(#scrawl2)}
+.shut,.talk,.blink .open,.talking .idle{display:none}
+.blink .shut,.talking .talk{display:inline}
+.dude{transform-box:fill-box;transform-origin:50% 100%}
+.live.dude{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.live.dude:hover{transform:rotate(-1.6deg)}
+.dude:focus-visible{filter:drop-shadow(0 0 0 #2456ff) drop-shadow(0 0 6px #2456ff)}
+
+/* top */
+nav{display:flex;gap:6px 30px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 0;border-bottom:4px solid transparent}
+nav a:hover{border-color:var(--pink)}
+#top{padding:18px 5vw 0;overflow:hidden}
+#top nav{position:relative;z-index:3}
+.hero{display:grid;grid-template-columns:1.18fr 1fr;min-height:max(640px,calc(100svh - 130px));align-items:end}
+.words{align-self:center;padding:10px 0 70px;position:relative;z-index:2}
+#cast{display:flex;width:112%}
+#cast button{all:unset;pointer-events:auto;cursor:pointer;flex:var(--w) 1 0;margin-right:-1.2%;transform:rotate(var(--r)) translateY(var(--y));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#cast button:hover{transform:rotate(calc(var(--r)*-1)) translateY(calc(var(--y) - 6px))}
+#cast button:focus-visible{outline:3px solid #2456ff}
+#cast svg{width:100%;height:auto}
+#word{width:min(50%,350px);margin:-22px 0 0 23%;transform:rotate(-4deg)}
+.tag{font:400 clamp(33px,3.7vw,52px)/1.05 "Covered By Your Grace",cursive;margin:0 0 24px;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:18px 22px}
+.him{position:relative;top:10px;align-self:end;justify-self:end;width:min(122%,54vw,112svh);margin-right:-3.5vw}
+#halo{position:absolute;inset:-6% 0 8% 4%}
+#crew{position:relative}#crew svg{width:100%;height:auto}
+#says,#said{font:400 27px/1.1 "Covered By Your Grace",cursive;padding:17px 22px 15px;width:max-content;text-wrap:balance}
+#says{position:absolute;z-index:3;max-width:230px;left:30%;bottom:100%;transform:rotate(-3deg);text-align:center;pointer-events:none}
+#says::after{content:"";position:absolute;top:calc(100% - 3px);left:62%;width:4px;height:30px;background:var(--ink);transform:rotate(-14deg);transform-origin:top;border-radius:4px}
+.hop svg,.dude.hop,.walker.hop .top{animation:hop .42s ease-out}
+@keyframes hop{0%{transform:none}22%{transform:scale(1.05,.92) translateY(4%)}55%{transform:scale(.97,1.05) translateY(-4%)}100%{transform:none}}
+
+/* the lettering overlaps the crowd, so only its links and buttons catch clicks */
+.words,.words>*,.cta,#word *{pointer-events:none}
+.words a,.words button{pointer-events:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:206px;height:66px;padding:0 28px;border:0;background:none;color:var(--ink);cursor:pointer;transform:rotate(-1.4deg);transition:transform .1s;touch-action:manipulation}
+.btn:nth-child(2){transform:rotate(1.6deg)}
+.btn:hover{transform:translateY(-4px) rotate(1deg)}.btn:active{transform:translate(4px,5px)}
+.pen{height:34px;width:auto}
+.link{all:unset;cursor:pointer;padding:12px 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.link:hover{text-decoration-color:var(--pink)}.link:focus-visible{outline:3px solid currentColor}
+#sing{margin-top:14px}
+
+/* games wall */
+#games{background:var(--grain),var(--pink);padding:150px 6vw 130px}
+.wall{position:absolute;inset:120px 0 0;overflow:hidden;pointer-events:none}
+#games>*:not(.wall,.drips){position:relative;max-width:1180px;margin-inline:auto}
+.tagged{width:auto;height:auto}
+h2 .tagged{height:clamp(100px,12vw,150px);max-width:100%}
+.game{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center;margin-top:50px}
+.game+.game{margin-top:110px}
+.flip .art{order:2}
+.art svg{width:100%;height:auto}
+.poster{padding:44px 40px 46px;transform:rotate(1.3deg)}.flip .poster{transform:rotate(-1.4deg)}
+.tape{position:absolute;z-index:2;top:-14px;left:-24px;width:118px;height:34px;transform:rotate(-14deg);background:#f7e9a8e6;clip-path:polygon(0 8%,4% 40%,0 60%,3% 100%,100% 94%,96% 62%,100% 36%,97% 0)}
+h3{font:400 clamp(46px,4.8vw,66px)/.95 "Covered By Your Grace",cursive;margin-bottom:14px;text-wrap:balance}
+.poster ul{display:flex;flex-wrap:wrap;gap:6px 24px;margin:18px 0 26px}
+.poster li{background:linear-gradient(var(--lime),var(--lime)) 0 70%/100% 60% no-repeat;padding:0 6px}
+#games .next{max-width:600px;margin-top:120px;transform:rotate(-2deg)}
+.next li{font:400 31px/1.45 "Covered By Your Grace",cursive}
+.next s{text-decoration-thickness:4px}
+
+/* drawing wall */
+#draw{background:var(--ink);color:var(--paper);padding:160px 6vw 110px}
+.draw{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}
+.draw>div>p{margin:0 0 20px;max-width:32em}
+.critic{display:flex;align-items:flex-start}
+.critic div{width:min(230px,46%);flex:none;order:2;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+#critic svg{width:100%;height:auto}
+#said{color:var(--ink);transform:rotate(-2deg);max-width:230px;margin:26px -8px 0 0}
+.pad{position:relative;background:var(--grain),var(--paper);transform:rotate(1.2deg);clip-path:none}
+.pad canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#hint{position:absolute;inset:0;display:grid;place-items:center;color:#1d171988;font:400 44px "Covered By Your Grace",cursive;pointer-events:none}#hint[hidden]{display:none}
+#pens{display:flex;gap:10px;margin:20px 0 22px}
+#pens button{all:unset;cursor:pointer;width:50px;height:46px;display:grid;place-items:center}
+#pens button::before{content:"";width:34px;height:34px;background:var(--c);border:3px solid var(--paper);border-radius:52% 48% 45% 55%/47% 55% 45% 53%;transition:transform .12s}
+#pens button[aria-pressed=true]::before{transform:scale(1.3) rotate(20deg)}
+#pens button:focus-visible{outline:3px solid var(--paper)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+
+/* bottom */
+footer{overflow:hidden;padding-top:100px}
+#yard{position:relative;height:170px;border-bottom:5px solid var(--ink);margin:0 -10px;border-radius:0 0 40% 60%/0 0 6px 5px}
+.walker{position:absolute;left:0;bottom:0;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%}
+.walker .top{display:flex;justify-content:center}.walker .top>*{height:var(--h);width:auto;max-width:150px}
+.walker.flip .top>*{transform:scaleX(-1)}
+.walker .legs{width:44px;margin:-6px auto 0}
+.foot{padding:28px 6vw 40px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+
+@media(max-width:860px){
+ body{font-size:17px}
+ #top{padding:10px 22px 0}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .words{padding:14px 0 0}
+ #cast{width:101%}
+ #word{width:52%;margin:-8px 0 0 25%}
+ .btn{min-width:0;flex:1 1 150px;padding:0 14px;height:60px}.pen{height:23px}.poster .btn,.tools .btn{min-width:200px}.poster .pen,.tools .pen{height:30px}
+ .cta{gap:14px}
+ .him{width:calc(100% + 26px);margin:104px -13px 0}
+ #says{max-width:190px;font-size:23px;padding:14px 14px 12px}
+ #games{padding:130px 22px 100px}
+ h2 .tagged{height:auto;width:min(100%,360px)}
+ .game{grid-template-columns:1fr;gap:34px}.game+.game{margin-top:84px}.flip .art{order:0}
+ .poster{padding:38px 26px 40px}.tape{left:-12px}
+ .next li{font-size:27px;line-height:1.2;margin-bottom:10px}
+ #draw{padding:140px 22px 90px}.draw{grid-template-columns:1fr;gap:34px}
+ #said{font-size:24px;padding:14px 16px 12px}
+ .tools .btn{flex:0 0 200px}
+ .foot{padding-inline:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
